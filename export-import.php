@@ -21,15 +21,19 @@ function export_menu(){
 add_action('admin_menu','export_menu');
 
 function show_export_page(){
-	if(isset($_POST) && isset($_POST['export_posts'])):
-		run_export_posts();
-	endif;
 ?>
 	<form action='' method='POST'>
 		<input type='submit' value='Run Export' name='export_posts'>
 	</form>
 <?php
 }
+
+function maybe_export_data(){
+	if(isset($_POST) && isset($_POST['export_posts'])):
+		run_export_posts();
+	endif;
+}
+add_action('admin_init', 'maybe_export_data');
 
 function run_export_posts(){
 	$args = [
