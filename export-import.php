@@ -21,8 +21,14 @@ function export_menu(){
 add_action('admin_menu','export_menu');
 
 function show_export_page(){
+	$post_types = get_post_types();
 ?>
 	<form action='' method='POST'>
+		<select name='post_types' id='post_types'>
+		<?php foreach($post_types as $post_type): ?>	
+		<option value="<?php echo $post_type ?>"><?php echo strtoupper($post_type); ?></option>
+		<?php endforeach; ?>
+		</select>
 		<input type='submit' value='Run Export' name='export_posts'>
 	</form>
 <?php
